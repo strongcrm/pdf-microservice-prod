@@ -7,7 +7,7 @@ const app = express();
 app.use(bodyParser.json({ limit: '50mb' }));
 
 app.get('/', (req, res) => {
-    res.send('¡Hola! El servidor de PDF está vivo.');
+    res.send('The PDF server is live.');
 });
 
 app.post('/merge', async (req, res) => {
@@ -15,7 +15,7 @@ app.post('/merge', async (req, res) => {
         const files = req.body.files; 
         
         if (!files || files.length === 0) {
-            return res.status(400).send('No se enviaron archivos');
+            return res.status(400).send('No files were sent');
         }
 
         // Crear PDF vacío
@@ -42,4 +42,4 @@ app.post('/merge', async (req, res) => {
 });
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`Servidor escuchando en puerto ${PORT}`));
+app.listen(PORT, () => console.log(`Server listening on port ${PORT}`));
